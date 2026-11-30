@@ -824,7 +824,7 @@ body[data-elementia-display="desktop"] .etg-og-hp-with-poison .etg-poison-skull{
   .etg-combat-pop {animation-timing-function:linear}
 }
 </style>
-  <title>Elementia — The Return · v21.11</title>
+  <title>Elementia — The Return · v21.12</title>
 <style id="elementia-player-cleanup">.etg-ability-lab{display:none}body[data-elementia-dev="1"] .etg-ability-lab{display:block}.action-stack .button{min-height:57px;display:flex;align-items:center;justify-content:center;font-size:16px}.page-title p:empty{display:none}.etg-hand-card{min-height:46px}.card-bottom{font-size:11px;line-height:1.25}.detail-row p{font-size:13px}</style><style id="og-starter-v15">.og-starter-block{margin-top:17px;border-top:1px solid #73614280;padding-top:14px}.og-starter-block .button{font-size:15px;padding:13px;min-height:50px}.og-starter-details{margin-top:12px;border:1px solid #826e4d88;border-radius:4px;padding:12px;text-align:left}.og-starter-details summary{cursor:pointer;color:#e9d7a8;font:15px Georgia,serif}.og-starter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:14px}.og-starter-row{display:flex;align-items:center;gap:5px;justify-content:space-between;padding:5px 2px;border-bottom:1px solid #c5b68a2e;font:12px Georgia,serif}.og-starter-row span:first-child{flex:1;overflow-wrap:anywhere}.og-starter-qty{color:#f2d78a;white-space:nowrap}.og-starter-pending{font-size:12px;color:#c4a771}.og-starter-legend{margin-top:13px;color:#c2baa6;font:12px Georgia,serif}@media(max-width:420px){.og-starter-grid{grid-template-columns:1fr}}</style><style id="og-starter-v16">.og-starter-block{margin-top:14px;padding-top:13px}.og-starter-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}.og-starter-actions>.button{width:100%;min-height:47px;font-size:13px;padding:9px 7px}.og-starter-actions>.og-starter-details{margin:0;padding:0;min-width:0;border:0;border-radius:0;overflow:visible}.og-starter-actions>.og-starter-details summary.button{width:100%;min-height:47px;display:flex;align-items:center;justify-content:center;line-height:1.2;font-size:13px;padding:9px 7px;list-style:none;text-align:center}.og-starter-actions>.og-starter-details summary.button::-webkit-details-marker{display:none}.og-starter-actions>.og-starter-details[open]{grid-column:1 / -1;grid-row:2;background:linear-gradient(#1a2522,#101717);border:1px solid #826e4d88;padding:9px}.og-starter-actions>.og-starter-details[open] summary.button{margin-bottom:8px}.og-starter-grid{max-height:285px;overflow:auto;overscroll-behavior:contain}.og-starter-row{font-size:12px}.og-starter-legend{margin-top:8px;font-size:11px}@media(max-width:600px){.og-starter-actions{grid-template-columns:1fr 1fr;gap:6px}.og-starter-actions>.button,.og-starter-actions summary.button{font-size:12px!important;min-height:46px!important;padding:7px 4px!important}}@media(max-width:370px){.og-starter-actions{grid-template-columns:1fr}.og-starter-actions>.og-starter-details[open]{grid-row:auto}}</style>
 <style id="elementia-v17-2-display-modes">
 /* v17.2: Mode selection is cosmetic; the default mobile board is unchanged. */
@@ -5028,6 +5028,44 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     const id=OG_BY_CODE[code];if(id)ELEMENTIA_CLASSIC_DESCRIPTIONS[id]=description;
   }
 
+  // v21.12 — Darkness audit; descriptions are shared by all full-card views.
+  const V2112_DARKNESS_DESCRIPTIONS={
+    '5ur':"Weapon: Deal 4 damages at the end of every turn. The damage dealt is returned to you as healing.",
+    '7tb':"Weapon: Deal 6 damages at the end of every turn. The damage dealt is returned to you as healing.",
+    '5uv':"1 Earth: Stone form\nGargoyle gains +0 / +20. Loses this ability afterwards.",
+    '7tf':"1 Earth: Stone form\nGargoyle gains +0 / +20. Loses this ability afterwards.",
+    '5ut':"Vampire: The damage dealt is returned to you as healing.",
+    '7td':"Vampire: The damage dealt is returned to you as healing.",
+    '5un':"1 Death: Inflict 1 poison to a target creature.",
+    '7t7':"1 Death: Inflict 1 poison to a target creature.",
+    '5v0':"Curse: any damage or poison inflicted on this creature, is also dealt to the opponent.",
+    '7tg':"Curse: any damage or poison inflicted on this creature, is also dealt to the opponent.",
+    '5v2':"Your creatures and your permanents are Cloaked for 3 turns.",
+    '7ti':"Your creatures and your permanents are Cloaked for 3 turns.",
+    '5us':"Drain 2 HP from the opponent for every 10 Darkness in your quanta pool.",
+    '7tc':"Drain 2 HP from the opponent for every 10 Darkness in your quanta pool.",
+    '5uo':"Shield: The attacking creatures have a 50% chance to miss.",
+    '7t8':"Shield: The attacking creatures have a 50% chance to miss.",
+    '5uu':"Target creature is inflicted with 1 poison, loses all other skills and gains the Vampire skill.",
+    '7te':"Target creature is inflicted with 1 poison, loses all other skills and gains the Vampire skill.",
+    '5uq':"All Death and Darkness creatures gain +1/+1.",
+    '7ta':"All Death and Darkness creatures gain +2/+1.",
+    '5v1':"Fill your opponent’s hand with copies of the target creature’s card. Drain 2 HP for each card added.",
+    '7th':"Fill your opponent’s hand with copies of the target creature’s card. Drain 2 HP for each card added.",
+    '5vi':"Reduce your opponent's max health by 2 HP per turn, 3 if you have the Mark of Darkness.",
+    '7u2':"Reduce your opponent's max health by 2 HP per turn, 3 if you have the Mark of Darkness.",
+    '5up':"Steal an opponent's permanent.",
+    '7t9':"Steal an opponent's permanent."
+  };
+  for(const [code,description] of Object.entries(V2112_DARKNESS_DESCRIPTIONS)){
+    const id=OG_BY_CODE[code];if(id)ELEMENTIA_CLASSIC_DESCRIPTIONS[id]=description;
+  }
+  for(const code of ['5uv','7tf'])RULES_BY_CARD[OG_BY_CODE[code]].activateElement='Earth';
+  // Drain Life is an opponent-only spell, not a creature or friendly-hero target.
+  for(const code of ['5us','7tc']){
+    const r=RULES_BY_CARD[OG_BY_CODE[code]];delete r.targeting;delete r.targetSide;
+  }
+
   function originalCardText(card){
     return ELEMENTIA_CLASSIC_DESCRIPTIONS[card?.id] || card?.review || "No card text available.";
   }
@@ -5946,6 +5984,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     const fragments=[];
     const insert=(name)=>{const ix=fragments.push(ruleQuantumIcon(name))-1;return '\uE100'+ix+'\uE101';};
     if(rule.effect==='freedom')line=line.replace(/\bif\s+Air\b/gi,()=> 'if '+insert('Air'));
+    if(rule.effect==='drainLife')line=line.replace(/\bDarkness(?=\s+in your quanta pool)/gi,()=>insert('Darkness'));
     // "quantum of Earth", "Earth quantum", "Water quanta".
     line=line.replace(/\bquant(?:um|a)\s+of\s+(Aether|Air|Darkness|Death|Earth|Entropy|Fire|Gravity|Life|Light|Time|Water)\b/gi,
       (_,name)=>insert(name));
@@ -6902,7 +6941,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         u.abilities=(u.abilities||[]).filter(a=>!REMOVABLE_ABILITIES.has(a));
         u.entropyActivate=null;break;
       case 'drainLife':{
-        const amt=2+2*Math.floor((casterPool.Darkness||0)/10);
+        const amt=darkDrainAmount(casterPool.Darkness||0);
         const hit=darkDamageCreature(b,side,u,amt);darkHeal(b,caster,hit);break;
       }
       case 'sniper':darkDamageCreature(b,side,u,3);break;
@@ -7014,6 +7053,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     const target=(b[side+'Creatures']||[]).find(u=>u.gravityPull||u.entropyGravityPull);
     if(!target)return false;
     const redirected=darkDamageCreature(b,side,target,damage);
+    if(redirected>0&&attacker.abilities?.includes('vampire'))darkHeal(b,lifeOther(side),redirected);
     if(side==='enemy'&&attacker.abilities?.includes('airborne')&&redirected>0)questRecord('airborne_damage_dealt',{damage:redirected});
     steps.push('Gravity Pull redirected '+damage+' damage to '+target.name+'.');
     return true;
@@ -7101,7 +7141,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     return before-b[side+'Permanents'].length;
   }
   function darkCloakProtected(b,side,entry){return darkCloaked(b,side)&&darkRule(entry)?.effect!=='cloak';}
-  function darkHeal(b,side,amount){const k=side==='player'?'playerHp':'enemyHp',mx=side==='player'?'playerMaxHp':'enemyMaxHp',before=b[k];if(b[side+'SacrificeTurns']>0){b[k]=Math.max(0,b[k]-Math.max(0,amount));return;}b[k]=Math.min(b[mx]||50,b[k]+Math.max(0,amount));if(side==='player'&&b[k]>before)questRecord('life_gained',{amount:b[k]-before});}
+  function darkHeal(b,side,amount){const k=side==='player'?'playerHp':'enemyHp',mx=side==='player'?'playerMaxHp':'enemyMaxHp',before=b[k];if(b[side+'SacrificeTurns']>0){b[k]=darkCleanHp(Math.max(0,b[k]-Math.max(0,amount)));return;}b[k]=darkCleanHp(Math.min(b[mx]||50,b[k]+Math.max(0,amount)));if(side==='player'&&b[k]>before)questRecord('life_gained',{amount:b[k]-before});}
   // Death event engine: any genuine creature death emits once, regardless of cause.
   // Triggering is independent of turn side and all battlefield effects use this hook.
   function deathOnKill(b,side,u,{poison=false,transformed=false}={}){
@@ -7211,11 +7251,20 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     return amount;
   }
 
-  function darkDamageHero(b,side,amount){const k=side==='player'?'playerHp':'enemyHp';if(b[side+'SacrificeTurns']>0){const gain=Math.min((b[side+'MaxHp']||50)-b[k],Math.max(0,amount));b[k]+=gain;return gain;}const done=Math.min(b[k],Math.max(0,amount));b[k]-=done;if(side==='enemy'&&b.questActor==='player')b.questDamageThisTurn=(b.questDamageThisTurn||0)+done;return done;}
-  function darkDamageCreature(b,side,u,amount){
+  // Darkness drain supports exact fifths of an HP; discard binary floating-point noise only.
+  function darkCleanHp(value){return Number(Number(value).toFixed(10));}
+  function darkDrainAmount(quanta){return Math.max(0,Number(quanta)||0)/5;}
+  function darkDrainOpponent(b,caster,amount){
+    const other=lifeOther(caster),shield=lifeShieldRule(b,other);
+    const recipient=shield?.spellReflect||shield?.effect==='lifeEmeraldShield'?caster:other;
+    const done=darkDamageHero(b,recipient,amount);
+    darkHeal(b,caster,done);return done;
+  }
+  function darkDamageHero(b,side,amount){const k=side==='player'?'playerHp':'enemyHp';if(b[side+'SacrificeTurns']>0){const gain=Math.min((b[side+'MaxHp']||50)-b[k],Math.max(0,amount));b[k]=darkCleanHp(b[k]+gain);return gain;}const done=darkCleanHp(Math.min(b[k],Math.max(0,amount)));b[k]=darkCleanHp(b[k]-done);if(side==='enemy'&&b.questActor==='player')b.questDamageThisTurn=(b.questDamageThisTurn||0)+done;return done;}
+  function darkDamageCreature(b,side,u,amount,poisonTick=false){
     const hit=Math.max(0,Math.min(Math.max(u.hp,0),amount));u.hp-=Math.max(0,amount);
     if(side==='enemy'&&b.questActor==='player')b.questDamageThisTurn=(b.questDamageThisTurn||0)+hit;
-    if(u.abilities?.includes('voodoo')&&u.hp>0){darkDamageHero(b,side==='player'?'enemy':'player',Math.max(0,amount));}
+    if(!poisonTick&&u.abilities?.includes('voodoo')&&hit>0){darkDamageHero(b,lifeOther(side),hit);}
     if(u.hp<=0)deathKill(b,side,u);
     return hit;
   }
@@ -7226,10 +7275,19 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     if(b.questActor==='player'&&amount>0){if(side==='enemy')u.questPoisonByPlayer=true;questRecord('creature_poisoned');}
     if(u.abilities?.includes('voodoo')&&u.hp>0){const key=side==='player'?'enemyPoison':'playerPoison';b[key]=(b[key]||0)+amount;}
   }
-  function darkVampirize(u){
-    u.abilities=(u.abilities||[]).filter(a=>!REMOVABLE_ABILITIES.has(a)&&!['stoneForm','burrow','infection','liquidShadow'].includes(a));
-    if(!u.abilities.includes('vampire'))u.abilities.push('vampire');
-    if(!u.abilities?.includes('undead'))u.poison=(u.poison||0)+1;
+  function darkVampirize(b,side,u){
+    if(!u)return;
+    // Apply poison through the shared hook so Curse still reacts to the application.
+    // Undead immunity is removed by the transformation before applying its poison.
+    u.abilities=(u.abilities||[]).filter(a=>a!=='undead');
+    darkPoison(b,side,u,1);
+    if(u.dive&&Number.isFinite(u.diveBaseAtk))u.atk=u.diveBaseAtk;
+    u.abilities=['vampire'];
+    u.lifeAdrenaline=false;u.entropyAdrenaline=false;
+    u.gravityPull=false;u.entropyGravityPull=false;u.burrowed=false;
+    u.dive=false;u.diveBaseAtk=null;u.spellAttack=false;u.divineUntil=0;
+    u.entropyActivate=null;u.entropyActivateCost=null;u.entropyActivateElement=null;
+    u.lifeMitosisId=null;u.gravityAcceleration=0;
   }
   function darkStartPhase(b,steps,actingSide=null){
     // A Devourer turns a single randomly selected enemy quantum into Darkness quanta.
@@ -8128,8 +8186,9 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         if(!u)return 'found no permanent';
         const destination='enemy';
         if(t.equipment){
-          b[side+t.equipment]=null;
-          b[destination+t.equipment]={...u,key:b.nextKey++,born:b.turn,used:-1};
+          const slot=t.equipment.charAt(0).toUpperCase()+t.equipment.slice(1);
+          b[side+slot]=null;
+          b[destination+slot]={...u,key:b.nextKey++,born:b.turn,used:-1};
         }else{
           b[side+'Permanents']=b[side+'Permanents'].filter(p=>p.key!==u.key);
           addPermanent(b,{...u,key:b.nextKey++,born:b.turn,used:-1,reserveSlot:null},destination);
@@ -8137,17 +8196,16 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         refreshDarkAuras(b);return `stole ${BY_ID[u.id]?.name||'a permanent'}`;
       }
       case 'drainLife':{
-        const amount=2+2*Math.floor((b.enemyQuanta.Darkness+r.cost)/10); // before cost
-        const done=t.kind==='hero'?darkDamageHero(b,side,amount):darkDamageCreature(b,side,u,amount);
-        darkHeal(b,'enemy',done);return `drained ${done} life from ${side}`;
+        const amount=darkDrainAmount((b.enemyQuanta.Darkness||0)+r.cost); // pre-payment pool
+        const done=darkDrainOpponent(b,'enemy',amount);return `drained ${done} life`;
       }
-      case 'liquidShadow':darkVampirize(u);return `vampirized ${u.name} (${side})`;
+      case 'liquidShadow':darkVampirize(b,side,u);return `vampirized ${u.name} (${side})`;
       case 'nightmare':{
         // Card copies are placed in the OPPOSING hand regardless of who owns the target.
         if(lightProtectsPool(b,'player','enemy'))return 'blocked by Sanctuary';
         const n=Math.max(0,GAME_RULES.maxHand-b.hand.length);
         for(let i=0;i<n;i++)b.hand.push(u.id);
-        lightDamageHeroSpell(b,'enemy','player',2*n);return `filled ${n} opponent hand slots with ${u.name}`;
+        const drained=darkDrainOpponent(b,'enemy',2*n);return `filled ${n} opponent hand slots with ${u.name}; drained ${drained} HP`;
       }
       case 'lightning':{
         if(t.kind==='hero')darkDamageHero(b,side,r.damage);
@@ -8307,9 +8365,9 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
       case 'viralPlague':deathInflictPlague(b,'player',1);deathKill(b,'enemy',item,'sacrifice');break;
       case 'aflatoxin':darkPoison(b,target.side,target.unit,2);target.unit.aflatoxin=true;break;
       case 'burrow':item.burrowed=!item.burrowed;break;
-      case 'stoneForm':item.hp+=20;item.maxHp+=20;item.stoneUsed=true;break;
+      case 'stoneForm':item.hp+=20;item.maxHp+=20;item.stoneUsed=true;item.abilities=(item.abilities||[]).filter(a=>a!=='stoneForm');break;
       case 'infection':darkPoison(b,target.side,target.unit,1);break;
-      case 'liquidShadow':darkVampirize(target.unit);break;
+      case 'liquidShadow':darkVampirize(b,target.side,target.unit);break;
       case 'dive':item.diveBaseAtk=item.atk;item.atk*=2;item.dive=true;break;
       case 'summonGas':addPermanent(b,{id:'air-unstable-gas',key:b.nextKey++,born:b.turn,used:-1,abilities:['ignite']},'enemy');break;
       case 'ignite':{
@@ -8367,7 +8425,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
   function aiLevelTwoEstimateDamage(b,r){
     if(r?.effect==='waterIceBolt')return classicIceBoltDamage((b.enemyQuanta.Water||0)+(r.cost||0));
     if(r?.effect==='fireBolt')return 3+Math.floor(((b.enemyQuanta.Fire||0)+(r.cost||0))/10);
-    if(r?.effect==='drainLife')return 2+2*Math.floor(((b.enemyQuanta.Darkness||0)+(r.cost||0))/10);
+    if(r?.effect==='drainLife')return darkDrainAmount(b.enemyQuanta.Darkness||0);
     return Math.max(1,Number(r?.damage??r?.abilityDamage??r?.poison??3));
   }
   function aiLevelTwoChooseTarget(b,r,targets){
@@ -8620,7 +8678,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     if(isDamage){
       if(['fireBolt','waterIceBolt','lightning','drainLife'].includes(effect)&&damage>=b.playerHp)return 600;
       const strongest=Math.max(0,...enemyUnits.map(u=>aiLevelThreeThreat(b,u)));
-      const canKill=enemyUnits.some(u=>u.hp<=damage&&aiLevelThreeThreat(b,u)>=8);
+      const canKill=effect!=='drainLife'&&enemyUnits.some(u=>u.hp<=damage&&aiLevelThreeThreat(b,u)>=8);
       return 9+Math.min(12,damage)*2+(canKill?36:0)+Math.min(25,strongest)*.3+
         (p.emergency&&canKill?65:0)-(enemyUnits.length===0&&b.playerHp>20?9:0);
     }
@@ -9589,7 +9647,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         message=`${c.name}: ${item.burrowed?'Burrowed (untargetable, attack halved)':'Unburrowed'}.`;break;
       }
       case 'stoneForm':{
-        item.hp+=20;item.maxHp+=20;item.stoneUsed=true;
+        item.hp+=20;item.maxHp+=20;item.stoneUsed=true;item.abilities=(item.abilities||[]).filter(a=>a!=='stoneForm');
         message=`${c.name}: Stone Form adds 20 HP permanently.`;break;
       }
       case 'infection':{
@@ -9597,7 +9655,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         message=`${c.name}: ${target.unit.name} gains 1 poison each turn.`;break;
       }
       case 'liquidShadow':{
-        darkVampirize(target.unit);
+        darkVampirize(b,target.side,target.unit);
         message=`${c.name}: ${target.unit.name} is poisoned and becomes vampiric.`;break;
       }
       case 'dive':{
@@ -9781,7 +9839,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         // Extra Adrenaline strikes still accelerate poison, but temporary
         // Freeze/Delay now tick ONLY once, at the owner's end of turn.
         if(u.lifeAdrenaline&&strike<strikes.length-1){
-          if((u.poison||0)>0){darkDamageCreature(b,side,u,u.poison);}
+          if((u.poison||0)>0){darkDamageCreature(b,side,u,u.poison,true);}
         }
         captureTurnFrame(b,{side,key:u.key,kind:'creature',
           // Only actual hero damage is displayed. Shields, zero ATK, Freeze and
@@ -9817,7 +9875,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
       const sh=cardRule(BY_ID[shield.id]);
       if(sh?.effect==='dimensionalShield'||sh?.effect==='wingsShield'&&!r.abilities?.includes('ranged'))damage=0;
       // Fog Shield misses apply to attacking creatures, not equipped weapons.
-      if(sh?.effect==='duskShield'&&Math.random()<.5)damage=0;
+      // Dusk Mantle also only causes creature attacks to miss.
     }
     damage=entropyShieldHit(b,opponent,damage,!r.abilities?.includes('momentum'));
     damage=deathShieldHit(b,opponent,side,null,damage,!r.abilities?.includes('momentum'));
@@ -10503,20 +10561,19 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
           message=`${c.name} steals ${BY_ID[victim.id]?.name||'a permanent'} from the opponent.`;break;
         }
         case 'drainLife':{
-          const amount=2+2*Math.floor(darkPreSpend/10);
-          const done=t.kind==='player'?darkDamageHero(b,side,amount):darkDamageCreature(b,side,unit,amount);
-          darkHeal(b,'player',done);
-          message=`${c.name}: drained ${done} life from ${t.kind==='player'?(side==='enemy'?'enemy hero':'your hero'):unit.name}, healing you ${done}.`;break;
+          const amount=darkDrainAmount(darkPreSpend);
+          const done=darkDrainOpponent(b,'player',amount);
+          message=`${c.name}: drained ${done} life.`;break;
         }
         case 'liquidShadow':{
-          darkVampirize(unit);message=`${c.name}: ${unit.name} becomes vampiric and poisoned; earlier activated skills removed.`;break;
+          darkVampirize(b,side,unit);message=`${c.name}: ${unit.name} becomes vampiric and poisoned; earlier skills removed.`;break;
         }
         case 'nightmare':{
           if(lightProtectsPool(b,'enemy','player')){message='Sanctuary protected the opponent hand.';break;}
           const n=Math.max(0,GAME_RULES.maxHand-(b.enemyHand||[]).length);b.enemyHand ||= [];
           for(let j=0;j<n;j++)b.enemyHand.push(unit.id);
-          lightDamageHeroSpell(b,'player','enemy',n*2);
-          message=`${c.name} fills ${n} enemy hand slots with ${unit.name}, draining ${n*2} HP.`;break;
+          const drained=darkDrainOpponent(b,'player',n*2);
+          message=`${c.name} fills ${n} enemy hand slots with ${unit.name}, draining ${drained} HP.`;break;
         }
         case 'lightning':{
           if(t.kind==='player'){if(side==='enemy'){const actual=Math.min(b.enemyHp,r.damage);b.enemyHp-=actual;if(b.questActor==='player')b.questDamageThisTurn=(b.questDamageThisTurn||0)+actual;}else b.playerHp=Math.max(0,b.playerHp-r.damage);}
@@ -10528,8 +10585,10 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
           message=frozen?`${c.name} shatters frozen ${unit.name}.`:`${c.name} deals ${r.damage||4} to ${unit.name}.`;break;}
         case 'thunderstorm':{
           if(r.dispelCloak)darkDispelCloak(b,'enemy');
-          let kills=0;for(const u of b.enemyCreatures){if(r.dispelCloak)u.statuses=(u.statuses||[]).filter(s=>s!=='invisible');if(!u.abilities?.includes('immaterial'))u.hp-=2;}
-          kills=b.enemyCreatures.filter(u=>u.hp<=0).length;b.enemyCreatures=b.enemyCreatures.filter(u=>u.hp>0);
+          let kills=0;for(const u of [...b.enemyCreatures]){
+            if(r.dispelCloak)u.statuses=(u.statuses||[]).filter(s=>s!=='invisible');
+            if(!u.abilities?.includes('immaterial')){darkDamageCreature(b,'enemy',u,2);if(!b.enemyCreatures.includes(u))kills++;}
+          }
           message=`${c.name} strikes enemy creatures for 2 area damage; ${kills} destroyed.`;break;}
         case 'clone':{
           const slot=chooseFreeCreatureSlot(b,'player');if(slot<0){message='No creature slot available.';break;}
@@ -10939,10 +10998,10 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     }
   }
   window.ElementiaInterface = Object.freeze({
-    version:'21.11-time-audit',isDemo:demo,
+    version:'21.12-darkness-audit',isDemo:demo,
     navigate:scene=>navigate(scene),
     getSnapshot:()=>({scene:state.scene,authenticated:!!activeAccountKey,player:activeAccountKey?state.player:'',mark:activeAccountKey?state.element:null,deck:activeAccountKey?{...state.deck}:{},inventory:activeAccountKey?{...state.inventory}:{},credits:activeAccountKey?state.credits:null,quests:activeAccountKey?JSON.parse(JSON.stringify(state.quests)):null,questStatus:activeAccountKey?Object.fromEntries(QUESTS.map(q=>[q.id,questStatus(q.id)])):null,cards:CARDS.length,duel:activeAccountKey&&state.duel?JSON.parse(JSON.stringify(state.duel)):null}),
-    testRules:Object.freeze({effectiveAbilityCost,playQuantaGainShimmer,QUANTA_COLORS,flushQuantaGainShimmers,gainForSide,getCardByCode:code=>BY_ID[OG_BY_CODE[code]],findCardForTest:(name,tier='Basic')=>CARDS.find(c=>c.name===name&&c.tier===tier),renderBattleSlot,entropyTransform,entropyRandomMutant,entropyApplyMutant,cloneCreatureForParallelUniverse,classicIceBoltDamage,classicIceBoltFreezeChance,originalElementsRarity,bazaarCanBuy,bazaarCards,isClassicRare,earthSpellEffect,earthAbilityEffect,earthPetrifyCreature,earthArtifactProtected,classicSpellEffect,classicAbilityEffect,classicShieldHit,classicBeforeAttack,classicEndPhase,classicFrozen,classicReverse,classicNymphTears,classicDraw,classicTransformCreature,lightSpellEffect,lightAbilityEffect,lightShieldHit,lightEndPhase,lightSanctuaryActive,lightLuciferin,lightEndowTarget,lifeSpellEffect,lifeAbilityEffect,lifeEndPhase,lifeShieldHit,lifeAdrenalineStrikes,lifeReflectHeroSpell,gravityBlackHole,gravitySpellEffect,gravityAbilityEffect,gravityChimeraFusion,gravityRedirect,deathOnKill,deathKill,deathInflictPlague,deathSacrifice,deathResolveSpell,deathShieldHit,isClassicRare,levelZeroDeck,levelOneDeck,levelTwoDeck,levelThreeDeck,levelOneIsRare,aiLevelThreeThreat,aiLevelThreeChooseTarget,aiLevelThreeCardValue,aiLevelThreeBeamPlan,aiLevelThreeAbilityWorth,aiLevelThreeTakeTurn,aiLevelOneTargetAllowed,aiLevelTwoForecast,aiLevelTwoChooseTarget,aiLevelTwoShouldHoldSpell,aiLevelTwoAbilityWorth,aiLevelTwoTakeTurn,aiAbilityTargets,aiCanPay,aiSpend,aiLegalTargets,aiCanPlay,aiPlayCard,aiTakeTurn,aiActivate,aiAbilityReady,aiDraw,aiBrickPass,resolveActingSide,resolvePermanentEffects,killCreatureBatch,discardHandCard,discardAiCard,resolveCreatureCombat,resolveWeaponCombat,resolvePlayerPoison,resolveCreaturePoisonBatch,advancePermanentTimers,advanceCreatureTimers,advanceWeaponFreeze,ownerEndCountdown,orderedCreatureAttackers,creaturePositionNumber,productionForSide,ageDefensiveShields,darkAura,refreshDarkAuras,darkStartPhase,darkEndPhase,darkPoisonPhase,darkDamageHero,darkDamageCreature,darkHeal,createDuel:newDuel,production,brickPass,gain,cardRule,playHand,endTurn,zoneCards,mainCount,abilityEntries,abilityReason,sourceByKey,potentialTarget,tapAbilityCard,chooseFreeCreatureSlot,assignPermanentSlot,addPermanent,legalAbilityTargets,readyToGlow,useAbility,validSpellTarget,legalSpellTargets,isTargetCandidate,selectCrosshairTarget,cancelTarget,shardBonuses,wisdomTarget,targetEvasionTrial,airShardImmaterial,creatureImmaterial,originalCardText,fullArtAbilityMarkup,spellAttack,resolveCreatureStrike,labEnemyTarget,makeCreature,enemyDestroyPermanent,labEnemyDestroy,canAfford,spend,legalSpellTargets,mainCount})
+    testRules:Object.freeze({effectiveAbilityCost,playQuantaGainShimmer,QUANTA_COLORS,flushQuantaGainShimmers,gainForSide,getCardByCode:code=>BY_ID[OG_BY_CODE[code]],findCardForTest:(name,tier='Basic')=>CARDS.find(c=>c.name===name&&c.tier===tier),renderBattleSlot,entropyTransform,entropyRandomMutant,entropyApplyMutant,cloneCreatureForParallelUniverse,classicIceBoltDamage,classicIceBoltFreezeChance,originalElementsRarity,bazaarCanBuy,bazaarCards,isClassicRare,earthSpellEffect,earthAbilityEffect,earthPetrifyCreature,earthArtifactProtected,classicSpellEffect,classicAbilityEffect,classicShieldHit,classicBeforeAttack,classicEndPhase,classicFrozen,classicReverse,classicNymphTears,classicDraw,classicTransformCreature,lightSpellEffect,lightAbilityEffect,lightShieldHit,lightEndPhase,lightSanctuaryActive,lightLuciferin,lightEndowTarget,lifeSpellEffect,lifeAbilityEffect,lifeEndPhase,lifeShieldHit,lifeAdrenalineStrikes,lifeReflectHeroSpell,gravityBlackHole,gravitySpellEffect,gravityAbilityEffect,gravityChimeraFusion,gravityRedirect,deathOnKill,deathKill,deathInflictPlague,deathSacrifice,deathResolveSpell,deathShieldHit,isClassicRare,levelZeroDeck,levelOneDeck,levelTwoDeck,levelThreeDeck,levelOneIsRare,aiLevelThreeThreat,aiLevelThreeChooseTarget,aiLevelThreeCardValue,aiLevelThreeBeamPlan,aiLevelThreeAbilityWorth,aiLevelThreeTakeTurn,aiLevelOneTargetAllowed,aiLevelTwoForecast,aiLevelTwoChooseTarget,aiLevelTwoShouldHoldSpell,aiLevelTwoAbilityWorth,aiLevelTwoTakeTurn,aiAbilityTargets,aiCanPay,aiSpend,aiLegalTargets,aiCanPlay,aiPlayCard,aiTakeTurn,aiActivate,aiAbilityReady,aiDraw,aiBrickPass,resolveActingSide,resolvePermanentEffects,killCreatureBatch,discardHandCard,discardAiCard,resolveCreatureCombat,resolveWeaponCombat,resolvePlayerPoison,resolveCreaturePoisonBatch,advancePermanentTimers,advanceCreatureTimers,advanceWeaponFreeze,ownerEndCountdown,orderedCreatureAttackers,creaturePositionNumber,productionForSide,ageDefensiveShields,darkAura,refreshDarkAuras,darkDrainAmount,darkDrainOpponent,darkVampirize,darkPoison,aiResolveSpell,darkStartPhase,darkEndPhase,darkPoisonPhase,darkDamageHero,darkDamageCreature,darkHeal,createDuel:newDuel,production,brickPass,gain,cardRule,playHand,endTurn,zoneCards,mainCount,abilityEntries,abilityReason,sourceByKey,potentialTarget,tapAbilityCard,chooseFreeCreatureSlot,assignPermanentSlot,addPermanent,legalAbilityTargets,readyToGlow,useAbility,validSpellTarget,legalSpellTargets,isTargetCandidate,selectCrosshairTarget,cancelTarget,shardBonuses,wisdomTarget,targetEvasionTrial,airShardImmaterial,creatureImmaterial,originalCardText,fullArtAbilityMarkup,spellAttack,resolveCreatureStrike,labEnemyTarget,makeCreature,enemyDestroyPermanent,labEnemyDestroy,canAfford,spend,legalSpellTargets,mainCount})
   });
   render();
   prepareUploadedCardPortraits();

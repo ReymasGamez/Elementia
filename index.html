@@ -824,7 +824,7 @@ body[data-elementia-display="desktop"] .etg-og-hp-with-poison .etg-poison-skull{
   .etg-combat-pop {animation-timing-function:linear}
 }
 </style>
-  <title>Elementia — The Return · v21.12</title>
+  <title>Elementia — The Return · v21.13</title>
 <style id="elementia-player-cleanup">.etg-ability-lab{display:none}body[data-elementia-dev="1"] .etg-ability-lab{display:block}.action-stack .button{min-height:57px;display:flex;align-items:center;justify-content:center;font-size:16px}.page-title p:empty{display:none}.etg-hand-card{min-height:46px}.card-bottom{font-size:11px;line-height:1.25}.detail-row p{font-size:13px}</style><style id="og-starter-v15">.og-starter-block{margin-top:17px;border-top:1px solid #73614280;padding-top:14px}.og-starter-block .button{font-size:15px;padding:13px;min-height:50px}.og-starter-details{margin-top:12px;border:1px solid #826e4d88;border-radius:4px;padding:12px;text-align:left}.og-starter-details summary{cursor:pointer;color:#e9d7a8;font:15px Georgia,serif}.og-starter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:14px}.og-starter-row{display:flex;align-items:center;gap:5px;justify-content:space-between;padding:5px 2px;border-bottom:1px solid #c5b68a2e;font:12px Georgia,serif}.og-starter-row span:first-child{flex:1;overflow-wrap:anywhere}.og-starter-qty{color:#f2d78a;white-space:nowrap}.og-starter-pending{font-size:12px;color:#c4a771}.og-starter-legend{margin-top:13px;color:#c2baa6;font:12px Georgia,serif}@media(max-width:420px){.og-starter-grid{grid-template-columns:1fr}}</style><style id="og-starter-v16">.og-starter-block{margin-top:14px;padding-top:13px}.og-starter-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}.og-starter-actions>.button{width:100%;min-height:47px;font-size:13px;padding:9px 7px}.og-starter-actions>.og-starter-details{margin:0;padding:0;min-width:0;border:0;border-radius:0;overflow:visible}.og-starter-actions>.og-starter-details summary.button{width:100%;min-height:47px;display:flex;align-items:center;justify-content:center;line-height:1.2;font-size:13px;padding:9px 7px;list-style:none;text-align:center}.og-starter-actions>.og-starter-details summary.button::-webkit-details-marker{display:none}.og-starter-actions>.og-starter-details[open]{grid-column:1 / -1;grid-row:2;background:linear-gradient(#1a2522,#101717);border:1px solid #826e4d88;padding:9px}.og-starter-actions>.og-starter-details[open] summary.button{margin-bottom:8px}.og-starter-grid{max-height:285px;overflow:auto;overscroll-behavior:contain}.og-starter-row{font-size:12px}.og-starter-legend{margin-top:8px;font-size:11px}@media(max-width:600px){.og-starter-actions{grid-template-columns:1fr 1fr;gap:6px}.og-starter-actions>.button,.og-starter-actions summary.button{font-size:12px!important;min-height:46px!important;padding:7px 4px!important}}@media(max-width:370px){.og-starter-actions{grid-template-columns:1fr}.og-starter-actions>.og-starter-details[open]{grid-row:auto}}</style>
 <style id="elementia-v17-2-display-modes">
 /* v17.2: Mode selection is cosmetic; the default mobile board is unchanged. */
@@ -5066,8 +5066,34 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     const r=RULES_BY_CARD[OG_BY_CODE[code]];delete r.targeting;delete r.targetSide;
   }
 
+  // v21.13 — Aether audit, both tiers. Empty text is intentional for Spark.
+  Object.assign(ELEMENTIA_CLASSIC_DESCRIPTIONS,{
+  "aether-lobotomizer": "Weapon: Deal 5 damage at the end of every turn. 2 Aether: Lobotomize target creature.",
+  "aether-lobotomizer-upgraded": "Weapon: Deal 5 damage at the end of every turn. 1 Aether: Lobotomize target creature.",
+  "aether-immortal": "Immortal. Cannot be targeted.",
+  "aether-immortal-upgraded": "Immortal. Cannot be targeted.",
+  "aether-phase-dragon": "Immortal. Cannot be targeted.",
+  "aether-phase-dragon-upgraded": "Immortal. Cannot be targeted.",
+  "aether-phase-salvager": "Salvaging: a permanent destroyed by your opponent is returned to your hand.",
+  "aether-phase-salvager-upgraded": "Salvaging: a permanent destroyed by your opponent is returned to your hand.",
+  "aether-phase-spider": "1 Air: Remove Airborne from target creature.",
+  "aether-phase-spider-upgraded": "1 Air: Remove Airborne from target creature.",
+  "aether-psion": "Psionic: this creature deals spell damage rather than physical.",
+  "aether-psion-upgraded": "Psionic: this creature deals spell damage rather than physical.",
+  "aether-spark": "",
+  "aether-spark-upgraded": "",
+  "aether-nymph": "3 Aether: Enchant target creature with Immortality.",
+  "aether-nymph-upgraded": "3 Aether: Enchant target creature with Immortality.",
+  "aether-parallel-universe": "Create an exact copy of target creature.",
+  "aether-parallel-universe-upgraded": "Create an exact copy of target creature.",
+  "aether-quintessence": "Enchant target creature with Immortality.",
+  "aether-quintessence-upgraded": "Enchant target creature with Immortality.",
+  "aether-wisdom": "Target creature gains +4/+0 and will deal spell damage if it becomes Immortal.",
+  "aether-wisdom-upgraded": "Target creature gains +4/+0 and will deal spell damage if it becomes Immortal."
+});
+
   function originalCardText(card){
-    return ELEMENTIA_CLASSIC_DESCRIPTIONS[card?.id] || card?.review || "No card text available.";
+    return ELEMENTIA_CLASSIC_DESCRIPTIONS[card?.id] ?? card?.review ?? "No card text available.";
   }
   const elementiaAssetKey=(str)=>String(str||'').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   const CARDS = (fromExternal && fromExternal.length ? fromExternal : IMPORTED_CARDS).map((source,i)=>{
@@ -6529,7 +6555,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
       unit.lifeAdrenaline=false;unit.entropyAdrenaline=false;
       unit.gravityPull=false;unit.entropyGravityPull=false;
       unit.dive=false;unit.diveBaseAtk=null;unit.burrowed=false;
-      unit.spellAttack=false;
+      unit.spellAttack=false;unit.wisdomBuff=0;
       unit.entropyActivate='mitosis';unit.entropyActivateCost=sourceRule.cost;
       unit.entropyActivateElement='Life';unit.lifeMitosisId=unit.id;
       return 'gave '+unit.name+' Mitosis ('+sourceRule.cost+' Life)';
@@ -6754,8 +6780,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
   }
   function entropyAntimatter(u){u.atk=-(u.atk||0);return u.atk;}
   // Base mutant identity and its random modifier are two separate properties.
-  // Rehatching selects a NEW mutant form, while Parallel Universe duplicates the
-  // printed creature card shown by the mutant and rerolls its altered stats/skill.
+  // Rehatching selects a NEW mutant form; Parallel Universe now copies the live mutant exactly.
   function entropyMutantCandidates(){
     return CARDS.filter(c=>c.tier==='Basic'&&c.type==='Creature'&&!cardRule(c)?.tokenOnly&&
       !cardRule(c)?.generatedOnly&&Number.isFinite(cardRule(c)?.atk)&&
@@ -6770,7 +6795,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     const skill=ENTROPY_MUTANT_SKILLS[Math.floor(Math.random()*ENTROPY_MUTANT_SKILLS.length)];
     u.id=form.id;u.name=form.name;
     u.atk=r.atk+atkBoost;u.hp=r.hp+hpBoost;u.maxHp=u.hp;
-    u.abilities=[skill];u.entropyActivate=null;u.entropyActivateCost=null;
+    u.abilities=[skill];u.lobotomized=false;u.wisdomBuff=0;u.entropyActivate=null;u.entropyActivateCost=null;
     u.entropyActivateElement=null;u.lifeMitosisId=null;
     u.poison=0;u.statuses=[];u.frozen=false;u.freezeTurns=0;
     u.delayed=false;u.delayTurns=0;u.born=b.turn;u.used=-1;
@@ -6796,7 +6821,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     if(mode==='mutation'&&roll<.5){
       const id=ENTROPY_CLASSIC_BY_CODE['4ve'],r=cardRule(BY_ID[id]);
       u.id=id;u.name=BY_ID[id].name;u.atk=r.atk;u.hp=r.hp;u.maxHp=r.hp;
-      u.abilities=[...(r.abilities||[])];u.entropyActivate=null;
+      u.abilities=[...(r.abilities||[])];u.lobotomized=false;u.wisdomBuff=0;u.entropyActivate=null;
       u.entropyActivateCost=null;u.entropyActivateElement=null;u.lifeMitosisId=null;
       u.poison=0;u.statuses=[];u.frozen=false;u.freezeTurns=0;
       u.delayed=false;u.delayTurns=0;u.born=b.turn;u.used=-1;
@@ -6807,17 +6832,12 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     return entropyRandomMutant(b,side,u);
   }
   function cloneCreatureForParallelUniverse(b,side,source){
-    if(!source||!BY_ID[source.id]||BY_ID[source.id].type!=='Creature')return null;
+    const card=BY_ID[source?.id];
+    if(!card||(card.type!=='Creature'&&!source.animatedWeapon))return null;
     const daughter=makeCreature(b,source.id,side);
     if(!daughter)return null;
-    if(source.mutant){
-      // The clone is the creature CARD, not a copied mutation: same base form,
-      // new random mutation stats and activated/passive ability.
-      entropyRandomMutant(b,side,daughter,BY_ID[source.id]);
-    }else{
-      Object.assign(daughter,{...source,key:daughter.key,boardSlot:daughter.boardSlot,
-        born:b.turn,used:-1,abilities:[...(source.abilities||[])],statuses:[...(source.statuses||[])]});
-    }
+    const snapshot=JSON.parse(JSON.stringify(source));
+    Object.assign(daughter,snapshot,{key:daughter.key,boardSlot:daughter.boardSlot,born:b.turn,used:-1});
     return daughter;
   }
   function earthArtifactProtected(t){return !!(t?.kind==='permanent'&&t.unit?.earthEnchanted);}
@@ -6938,8 +6958,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         enterCreature(b,cloned,caster);if(caster==='player')questRecord('creature_copied');break;
       }
       case 'lobotomize':
-        u.abilities=(u.abilities||[]).filter(a=>!REMOVABLE_ABILITIES.has(a));
-        u.entropyActivate=null;break;
+        aetherLobotomize(u);break;
       case 'drainLife':{
         const amt=darkDrainAmount(casterPool.Darkness||0);
         const hit=darkDamageCreature(b,side,u,amt);darkHeal(b,caster,hit);break;
@@ -7275,6 +7294,23 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     if(b.questActor==='player'&&amount>0){if(side==='enemy')u.questPoisonByPlayer=true;questRecord('creature_poisoned');}
     if(u.abilities?.includes('voodoo')&&u.hp>0){const key=side==='player'?'enemyPoison':'playerPoison';b[key]=(b[key]||0)+amount;}
   }
+  // Lobotomize removes acquired as well as printed abilities, not damage or conditions.
+  function aetherHasSkills(u){
+    return !!(u&&(u.abilities?.length||u.entropyActivate||u.lifeAdrenaline||u.entropyAdrenaline||
+      u.gravityPull||u.entropyGravityPull||u.dive||u.burrowed||u.spellAttack||u.wisdomBuff||u.gravityAcceleration||
+      (!u.lobotomized&&cardRule(BY_ID[u.id])?.swarm)));
+  }
+  function aetherLobotomize(u){
+    if(!u)return;
+    if(u.dive&&Number.isFinite(u.diveBaseAtk))u.atk=u.diveBaseAtk;
+    u.abilities=[];u.lobotomized=true;
+    u.entropyActivate=null;u.entropyActivateCost=null;u.entropyActivateElement=null;
+    u.lifeMitosisId=null;u.lifeAdrenaline=false;u.entropyAdrenaline=false;u.entropicAdrenaline=false;
+    u.gravityPull=false;u.entropyGravityPull=false;u.burrowed=false;
+    u.dive=false;u.diveBaseAtk=null;u.spellAttack=false;u.wisdomBuff=0;u.divineUntil=0;
+    delete u.divineGrantedImmaterial;u.gravityAcceleration=0;u.readinessZero=false;u.readinessDoubleTurn=null;u.readinessImmediateTurn=null;
+    u.readinessUsesThisTurn=0;
+  }
   function darkVampirize(b,side,u){
     if(!u)return;
     // Apply poison through the shared hook so Curse still reacts to the application.
@@ -7285,7 +7321,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     u.abilities=['vampire'];
     u.lifeAdrenaline=false;u.entropyAdrenaline=false;
     u.gravityPull=false;u.entropyGravityPull=false;u.burrowed=false;
-    u.dive=false;u.diveBaseAtk=null;u.spellAttack=false;u.divineUntil=0;
+    u.dive=false;u.diveBaseAtk=null;u.spellAttack=false;u.wisdomBuff=0;u.divineUntil=0;
     u.entropyActivate=null;u.entropyActivateCost=null;u.entropyActivateElement=null;
     u.lifeMitosisId=null;u.gravityAcceleration=0;
   }
@@ -7950,7 +7986,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     const card=BY_ID[newId],r=cardRule(card);
     if(!card||!r)return false;
     item.id=newId;item.name=card.name;item.atk=r.atk;item.hp=r.hp;item.maxHp=r.hp;
-    item.abilities=[...(r.abilities||[])];item.entropyActivate=null;item.mutant=false;
+    item.abilities=[...(r.abilities||[])];item.lobotomized=false;item.wisdomBuff=0;item.entropyActivate=null;item.mutant=false;
     item.lifeMitosisId=null;delete item.mutantSkill;delete item.mutantAtkBoost;delete item.mutantHpBoost;item.frozen=false;item.freezeTurns=0;
     item.born=b.turn;item.used=b.turn;item.steamCharges=0;item.steamChargeActive=false;
     return true;
@@ -8045,7 +8081,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
   function timeRecountScarabs(b,side){
     const scarabs=(b[side+'Creatures']||[]).filter(u=>cardRule(BY_ID[u.id])?.swarm);
     const n=scarabs.length;
-    for(const u of scarabs){u.maxHp=n;u.hp=n;u.swarmCount=n;}
+    for(const u of scarabs.filter(u=>!u.lobotomized)){u.maxHp=n;u.hp=n;u.swarmCount=n;}
   }
   function classicEndPhase(b,side,steps,upkeepAlreadyResolved=false){
     if(!upkeepAlreadyResolved)for(const p of [...(b[side+'Permanents']||[])]){
@@ -8242,7 +8278,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
       case 'wisdom':{
         const add=r.atkBonus??r.bonus??2,immaterial=u.abilities?.includes('immaterial');
         if(u.dive&&Number.isFinite(u.diveBaseAtk)){u.diveBaseAtk+=add;u.atk+=2*add;}else u.atk+=add;
-        u.wisdomBuff=(u.wisdomBuff||0)+add;if(immaterial)u.spellAttack=true;
+        u.wisdomBuff=(u.wisdomBuff||0)+add;
         return `buffed ${u.name} (${side}) by ${add}`;
       }
       case 'animateWeapon':{
@@ -8315,7 +8351,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
       for(const u of b[side+'Creatures']||[]){
         if(u.burrowed||creatureImmaterial(b,u,side)||u.divineUntil>b.turn)continue;
         if(r.activate==='web'&&!u.abilities?.includes('airborne'))continue;
-        if(r.activate==='lobotomize'&&!u.abilities?.some(a=>REMOVABLE_ABILITIES.has(a)))continue;
+        if(r.activate==='lobotomize'&&!aetherHasSkills(u))continue;
         if(r.activate==='paradox'&&u.atk<=u.hp)continue;
         if(r.activate==='devour'&&u.hp>=item.hp)continue;
         if(r.activate==='catapult'&&side!=='enemy')continue;
@@ -8385,7 +8421,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
       case 'duality':b.enemyHand.push(b.library[0]);break;
       case 'web':target.unit.abilities=target.unit.abilities.filter(a=>a!=='airborne');break;
       case 'immortality':target.unit.abilities.push('immaterial');break;
-      case 'lobotomize':target.unit.abilities=target.unit.abilities.filter(a=>!REMOVABLE_ABILITIES.has(a));break;
+      case 'lobotomize':aetherLobotomize(target.unit);break;
       case 'sniper':darkDamageCreature(b,target.side,target.unit,r.abilityDamage||3);break;
     }
     refreshDarkAuras(b);
@@ -9398,7 +9434,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
   function creatureImmaterial(b,unit,side='player'){
     return !!(unit?.abilities?.includes('immaterial')||airShardImmaterial(b,unit,side));
   }
-  function spellAttack(unit){return !!(unit?.spellAttack||unit?.abilities?.includes('psion'));}
+  function spellAttack(unit){return !!(unit?.spellAttack||unit?.abilities?.includes('psion')||(unit?.wisdomBuff>0&&unit?.abilities?.includes('immaterial')));}
   // A critical attack from Shard of Freedom bypasses physical-attack shields.
   // Only applies to future/training shields explicitly configured to block physical damage;
   // card-specific shield effects will be implemented in the wider shield milestone.
@@ -9500,7 +9536,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
       if(r.activate==='adrenaline'&&BY_ID[target.unit.id]?.type==='Weapon')return 'Adrenaline requires a non-weapon creature.';
       if(darkCloakProtected(b,target.side,target.unit)&&target.side==='enemy')return 'Target hidden by Cloak.';
       if(r.activate==='web'&&!target.unit.abilities?.includes('airborne'))return 'Web requires an Airborne creature.';
-      if(r.activate==='lobotomize'&&!target.unit.abilities?.some(a=>REMOVABLE_ABILITIES.has(a)))return 'That creature has no removable active ability.';
+      if(r.activate==='lobotomize'&&!aetherHasSkills(target.unit))return 'That creature has no removable skills.';
     }
     return '';
   }
@@ -9697,9 +9733,8 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         message=`${c.name}: ${target.unit.name} gains lasting Immaterial protection.`;break;
       }
       case 'lobotomize':{
-        const removed=target.unit.abilities.filter(a=>REMOVABLE_ABILITIES.has(a));
-        target.unit.abilities=target.unit.abilities.filter(a=>!REMOVABLE_ABILITIES.has(a));
-        message=`${c.name}: Lobotomize removes ${removed.join(', ')} from ${target.unit.name}.`;break;
+        aetherLobotomize(target.unit);
+        message=`${c.name}: Lobotomize removes all skills from ${target.unit.name}.`;break;
       }
       case 'sniper':{
         darkDamageCreature(b,target.side,target.unit,r.abilityDamage);
@@ -10080,7 +10115,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
   // represented by the official ELEMENT icon under the on-board portrait.
   function creatureBoardAbility(entry,card){
     const r=entropyActiveRule(entry)||{};
-    const active=String(r.activate||'').trim();
+    const active=entry.abilities?.includes(r.activate)?String(r.activate||'').trim():'';
     const generators=creatureQuantaGeneration(entry);
     const hidden=new Set(['airborne','momentum','adrenaline','immaterial',
                           'airgen','firegen','earthgen','bioluminescence','incandescence']);
@@ -10349,7 +10384,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     const active=new Set([rule.activate,unit.entropyActivate].filter(Boolean));
     const passives=abilities.filter(skill=>!active.has(skill));
     if(unit.burrowed&&!passives.includes('burrowed'))passives.push('burrowed');
-    if(unit.spellAttack&&!passives.includes('psion'))passives.push('psion');
+    if(spellAttack(unit)&&!passives.includes('psion'))passives.push('psion');
     const passiveNames=passives.map(statPassiveName);
     const passiveHTML=passiveNames.length
       ?`<span class="ec-stat-passive-list" title="${esc(passiveNames.join(', '))}">${passiveNames.map(esc).join(' · ')}</span>`
@@ -10605,7 +10640,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
         case 'wisdom':{
           const add=r.atkBonus??r.bonus??2,already=unit.abilities?.includes('immaterial');
           if(unit.dive&&Number.isFinite(unit.diveBaseAtk)){unit.diveBaseAtk+=add;unit.atk+=add*2;}else unit.atk+=add;
-          unit.wisdomBuff=(unit.wisdomBuff||0)+add;if(already)unit.spellAttack=true;
+          unit.wisdomBuff=(unit.wisdomBuff||0)+add;
           message=`${c.name} grants ${unit.name} +${add} ATK${already?' and spell-damage attacks':''}.`;break;}
         case 'animateWeapon':{
           const weapon=b.playerWeapon,old=BY_ID[weapon.id];const animated=makeCreature(b,weapon.id);
@@ -10998,7 +11033,7 @@ body.etg-deck-active #main{max-width:none;width:100%;margin:0;padding:0}
     }
   }
   window.ElementiaInterface = Object.freeze({
-    version:'21.12-darkness-audit',isDemo:demo,
+    version:'21.13-aether-audit',isDemo:demo,
     navigate:scene=>navigate(scene),
     getSnapshot:()=>({scene:state.scene,authenticated:!!activeAccountKey,player:activeAccountKey?state.player:'',mark:activeAccountKey?state.element:null,deck:activeAccountKey?{...state.deck}:{},inventory:activeAccountKey?{...state.inventory}:{},credits:activeAccountKey?state.credits:null,quests:activeAccountKey?JSON.parse(JSON.stringify(state.quests)):null,questStatus:activeAccountKey?Object.fromEntries(QUESTS.map(q=>[q.id,questStatus(q.id)])):null,cards:CARDS.length,duel:activeAccountKey&&state.duel?JSON.parse(JSON.stringify(state.duel)):null}),
     testRules:Object.freeze({effectiveAbilityCost,playQuantaGainShimmer,QUANTA_COLORS,flushQuantaGainShimmers,gainForSide,getCardByCode:code=>BY_ID[OG_BY_CODE[code]],findCardForTest:(name,tier='Basic')=>CARDS.find(c=>c.name===name&&c.tier===tier),renderBattleSlot,entropyTransform,entropyRandomMutant,entropyApplyMutant,cloneCreatureForParallelUniverse,classicIceBoltDamage,classicIceBoltFreezeChance,originalElementsRarity,bazaarCanBuy,bazaarCards,isClassicRare,earthSpellEffect,earthAbilityEffect,earthPetrifyCreature,earthArtifactProtected,classicSpellEffect,classicAbilityEffect,classicShieldHit,classicBeforeAttack,classicEndPhase,classicFrozen,classicReverse,classicNymphTears,classicDraw,classicTransformCreature,lightSpellEffect,lightAbilityEffect,lightShieldHit,lightEndPhase,lightSanctuaryActive,lightLuciferin,lightEndowTarget,lifeSpellEffect,lifeAbilityEffect,lifeEndPhase,lifeShieldHit,lifeAdrenalineStrikes,lifeReflectHeroSpell,gravityBlackHole,gravitySpellEffect,gravityAbilityEffect,gravityChimeraFusion,gravityRedirect,deathOnKill,deathKill,deathInflictPlague,deathSacrifice,deathResolveSpell,deathShieldHit,isClassicRare,levelZeroDeck,levelOneDeck,levelTwoDeck,levelThreeDeck,levelOneIsRare,aiLevelThreeThreat,aiLevelThreeChooseTarget,aiLevelThreeCardValue,aiLevelThreeBeamPlan,aiLevelThreeAbilityWorth,aiLevelThreeTakeTurn,aiLevelOneTargetAllowed,aiLevelTwoForecast,aiLevelTwoChooseTarget,aiLevelTwoShouldHoldSpell,aiLevelTwoAbilityWorth,aiLevelTwoTakeTurn,aiAbilityTargets,aiCanPay,aiSpend,aiLegalTargets,aiCanPlay,aiPlayCard,aiTakeTurn,aiActivate,aiAbilityReady,aiDraw,aiBrickPass,resolveActingSide,resolvePermanentEffects,killCreatureBatch,discardHandCard,discardAiCard,resolveCreatureCombat,resolveWeaponCombat,resolvePlayerPoison,resolveCreaturePoisonBatch,advancePermanentTimers,advanceCreatureTimers,advanceWeaponFreeze,ownerEndCountdown,orderedCreatureAttackers,creaturePositionNumber,productionForSide,ageDefensiveShields,darkAura,refreshDarkAuras,darkDrainAmount,darkDrainOpponent,darkVampirize,darkPoison,aiResolveSpell,darkStartPhase,darkEndPhase,darkPoisonPhase,darkDamageHero,darkDamageCreature,darkHeal,createDuel:newDuel,production,brickPass,gain,cardRule,playHand,endTurn,zoneCards,mainCount,abilityEntries,abilityReason,sourceByKey,potentialTarget,tapAbilityCard,chooseFreeCreatureSlot,assignPermanentSlot,addPermanent,legalAbilityTargets,readyToGlow,useAbility,validSpellTarget,legalSpellTargets,isTargetCandidate,selectCrosshairTarget,cancelTarget,shardBonuses,wisdomTarget,targetEvasionTrial,airShardImmaterial,creatureImmaterial,originalCardText,fullArtAbilityMarkup,spellAttack,resolveCreatureStrike,labEnemyTarget,makeCreature,enemyDestroyPermanent,labEnemyDestroy,canAfford,spend,legalSpellTargets,mainCount})
